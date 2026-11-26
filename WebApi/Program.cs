@@ -1,4 +1,6 @@
+using Domain.Interfaces;
 using Infrastructure.Data;
+using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using FluentValidation;
 using MediatR;
@@ -9,6 +11,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<TeretanaContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("TeretanaDb")));
+
+
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 // Add services to the container.
 builder.Services.AddMediatR(cfg =>
