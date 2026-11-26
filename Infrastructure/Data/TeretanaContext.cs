@@ -11,9 +11,13 @@ namespace Infrastructure.Data
         public DbSet<Trener> Treneri { get; set; }
         public DbSet<Trening> Treninzi { get; set; }
 
+        public DbSet<Clan> Clanovi { get; set; }
+        public DbSet<Rezervacija> Rezervacije { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(TeretanaContext).Assembly);
+            modelBuilder.Seed();
         }
     }
 }

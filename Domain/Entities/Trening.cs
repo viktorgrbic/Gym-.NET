@@ -10,5 +10,7 @@
 
         public int TrenerId { get; set; }
         public Trener? Trener { get; set; }
+
+        public List<Rezervacija> Rezervacije { get; set; } = new();
     }
 }
