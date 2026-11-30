@@ -62,6 +62,95 @@ DELETE {{WebApi_HostAddress}}/api/treneri/1
 ### Brisanje novog trenera (204) - id koji je vratio POST
 DELETE {{WebApi_HostAddress}}/api/treneri/9
 
+### ===== TRENINZI =====
+
+### Svi treninzi (200)
+GET {{WebApi_HostAddress}}/api/treninzi
+
+### Trening po id (200)
+GET {{WebApi_HostAddress}}/api/treninzi/1
+
+### Ne postoji (404)
+GET {{WebApi_HostAddress}}/api/treninzi/999
+
+### Novi trening (201)
+POST {{WebApi_HostAddress}}/api/treninzi
+Content-Type: application/json
+
+{
+  "naziv": "Boks za pocetnike",
+  "datumIVreme": "2027-01-15T10:00:00",
+  "trajanjeMin": 60,
+  "kapacitet": 10,
+  "trenerId": 1
+}
+
+### Validacija (400): prazan naziv, prosli datum, trajanje 5, kapacitet 0
+POST {{WebApi_HostAddress}}/api/treninzi
+Content-Type: application/json
+
+{
+  "naziv": "",
+  "datumIVreme": "2025-01-01T10:00:00",
+  "trajanjeMin": 5,
+  "kapacitet": 0,
+  "trenerId": 1
+}
+
+### Trener ne postoji (404)
+POST {{WebApi_HostAddress}}/api/treninzi
+Content-Type: application/json
+
+{
+  "naziv": "Test",
+  "datumIVreme": "2027-01-15T10:00:00",
+  "trajanjeMin": 60,
+  "kapacitet": 10,
+  "trenerId": 999
+}
+
+### Trener zauzet (400): Milan ima Jutarnju jogu 3.12. od 7:00 do 8:00
+POST {{WebApi_HostAddress}}/api/treninzi
+Content-Type: application/json
+
+{
+  "naziv": "Test",
+  "datumIVreme": "2026-12-03T07:30:00",
+  "trajanjeMin": 60,
+  "kapacitet": 10,
+  "trenerId": 1
+}
+
+### Izmena (200) - id koji je vratio POST
+PUT {{WebApi_HostAddress}}/api/treninzi/8
+Content-Type: application/json
+
+{
+  "naziv": "Boks za pocetnike",
+  "datumIVreme": "2027-01-15T11:00:00",
+  "trajanjeMin": 60,
+  "kapacitet": 12,
+  "trenerId": 1
+}
+
+### Kapacitet manji od aktivnih rezervacija (400): Spinning ima 3 aktivne
+PUT {{WebApi_HostAddress}}/api/treninzi/3
+Content-Type: application/json
+
+{
+  "naziv": "Spinning",
+  "datumIVreme": "2026-12-04T19:00:00",
+  "trajanjeMin": 45,
+  "kapacitet": 2,
+  "trenerId": 2
+}
+
+### Brisanje treninga sa rezervacijama (400): trening 1 ima jednu otkazanu
+DELETE {{WebApi_HostAddress}}/api/treninzi/1
+
+### Brisanje novog treninga (204) - id koji je vratio POST
+DELETE {{WebApi_HostAddress}}/api/treninzi/8
+
 ### ===== PRETRAGA =====
 
 ### Svi buduci treninzi (200)
@@ -84,3 +173,58 @@ GET {{WebApi_HostAddress}}/api/treninzi/pretraga?naziv=plivanje
 
 ### Validacija (400)
 GET {{WebApi_HostAddress}}/api/treninzi/pretraga?posleSata=25&datumOd=2026-12-10&datumDo=2026-12-01
+
+
+### ===== AUTH =====
+
+### Registracija novog clana (200, dobija token)
+POST {{WebApi_HostAddress}}/api/auth/registracija
+Content-Type: application/json
+
+{
+  "email": "test.clan@example.com",
+  "lozinka": "test123"
+}
+
+### Ponovna registracija istog emaila (400)
+POST {{WebApi_HostAddress}}/api/auth/registracija
+Content-Type: application/json
+
+{
+  "email": "test.clan@example.com",
+  "lozinka": "test123"
+}
+
+### Slaba lozinka (400)
+POST {{WebApi_HostAddress}}/api/auth/registracija
+Content-Type: application/json
+
+{
+  "email": "drugi@example.com",
+  "lozinka": "abc"
+}
+
+### Prijava (200) - kopiraj "token" iz odgovora
+POST {{WebApi_HostAddress}}/api/auth/prijava
+Content-Type: application/json
+
+{
+  "email": "test.clan@example.com",
+  "lozinka": "test123"
+}
+
+### Pogresna lozinka (401)
+POST {{WebApi_HostAddress}}/api/auth/prijava
+Content-Type: application/json
+
+{
+  "email": "test.clan@example.com",
+  "lozinka": "pogresna1"
+}
+
+### Bez tokena (401)
+GET {{WebApi_HostAddress}}/api/auth/ja
+
+### Sa tokenom (200) - zameni TOKEN tokenom iz prijave
+GET {{WebApi_HostAddress}}/api/auth/ja
+Authorization: Bearer TOKEN

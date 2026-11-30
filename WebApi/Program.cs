@@ -1,21 +1,24 @@
+using System.Text;
 using Domain.Interfaces;
+using FluentValidation;
 using Infrastructure.Data;
 using Infrastructure.Repositories;
-using Microsoft.EntityFrameworkCore;
-using FluentValidation;
 using MediatR;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using WebApi.Behaviors;
 using WebApi.Middleware;
+using WebApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<TeretanaContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("TeretanaDb")));
 
-
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-// Add services to the container.
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
@@ -23,15 +26,57 @@ builder.Services.AddMediatR(cfg =>
 });
 builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 
+// NOVO: Identity (nalozi i uloge u istoj bazi)
+builder.Services.AddIdentityCore<IdentityUser>(options =>
+{
+    options.Password.RequiredLength = 6;
+    options.Password.RequireDigit = true;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.User.RequireUniqueEmail = true;
+})
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<TeretanaContext>();
+
+// NOVO: JWT autentifikacija
+var jwtKljuc = builder.Configuration["Jwt:Kljuc"]
+    ?? throw new InvalidOperationException("Jwt:Kljuc nije podešen u user-secrets.");
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = builder.Configuration["Jwt:Izdavac"],
+            ValidateAudience = true,
+            ValidAudience = builder.Configuration["Jwt:Publika"],
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKljuc))
+        };
+    });
+builder.Services.AddAuthorization();
+builder.Services.AddScoped<JwtTokenService>();
+
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+// NOVO: uloge i početni nalozi pri pokretanju
+using (var scope = app.Services.CreateScope())
+{
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+    var lozinka = builder.Configuration["PocetniNalozi:Lozinka"]
+        ?? throw new InvalidOperationException("PocetniNalozi:Lozinka nije podešena u user-secrets.");
+
+    await IdentitySeed.NapuniAsync(roleManager, userManager, lozinka);
+}
+
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -39,7 +84,8 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.UseAuthorization();
+app.UseAuthentication();   // NOVO: ko si? (čita i proverava token)
+app.UseAuthorization();    // smeš li? ([Authorize])
 
 app.MapControllers();
 

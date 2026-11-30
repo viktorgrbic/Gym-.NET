@@ -1,9 +1,10 @@
 ﻿using Domain.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data
 {
-    public class TeretanaContext : DbContext
+    public class TeretanaContext : IdentityDbContext
     {
         public TeretanaContext(DbContextOptions<TeretanaContext> options) : base(options) { }
 
@@ -16,6 +17,8 @@ namespace Infrastructure.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(TeretanaContext).Assembly);
             modelBuilder.Seed();
         }

@@ -1,0 +1,29 @@
+﻿using FluentValidation;
+using WebApi.Features.Auth.Commands;
+
+namespace WebApi.Validators
+{
+    public class RegistracijaValidator : AbstractValidator<RegistracijaCommand>
+    {
+        public RegistracijaValidator()
+        {
+            RuleFor(x => x.Nalog.Email)
+                .NotEmpty().WithMessage("Email je obavezan.")
+                .EmailAddress().WithMessage("Email nije ispravan.");
+
+            RuleFor(x => x.Nalog.Lozinka)
+                .NotEmpty().WithMessage("Lozinka je obavezna.")
+                .MinimumLength(6).WithMessage("Lozinka mora imati najmanje 6 karaktera.")
+                .Matches("[0-9]").WithMessage("Lozinka mora sadržati bar jednu cifru.");
+        }
+    }
+
+    public class PrijavaValidator : AbstractValidator<PrijavaCommand>
+    {
+        public PrijavaValidator()
+        {
+            RuleFor(x => x.Nalog.Email).NotEmpty().WithMessage("Email je obavezan.");
+            RuleFor(x => x.Nalog.Lozinka).NotEmpty().WithMessage("Lozinka je obavezna.");
+        }
+    }
+}
