@@ -228,3 +228,12 @@ GET {{WebApi_HostAddress}}/api/auth/ja
 ### Sa tokenom (200) - zameni TOKEN tokenom iz prijave
 GET {{WebApi_HostAddress}}/api/auth/ja
 Authorization: Bearer TOKEN
+
+###
+POST {{WebApi_HostAddress}}/api/auth/prijava
+Content-Type: application/json
+
+{
+  "email": "admin@teretana.rs",
+  "lozinka": "vika2004!"
+}

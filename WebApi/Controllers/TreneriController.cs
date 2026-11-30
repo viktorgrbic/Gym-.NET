@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebApi.DTOs;
 using WebApi.Features.Treneri.Commands;
@@ -6,6 +7,7 @@ using WebApi.Features.Treneri.Queries;
 
 namespace WebApi.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/treneri")]
     public class TreneriController : ControllerBase
@@ -31,6 +33,7 @@ namespace WebApi.Controllers
             return Ok(trener);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<TrenerDto>> Kreiraj(KreirajTrenerDto dto)
         {
@@ -38,6 +41,7 @@ namespace WebApi.Controllers
             return CreatedAtAction(nameof(VratiPoId), new { id = trener.Id }, trener);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPut("{id:int}")]
         public async Task<ActionResult<TrenerDto>> Izmeni(int id, IzmeniTrenerDto dto)
         {
@@ -45,6 +49,7 @@ namespace WebApi.Controllers
             return Ok(trener);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> Obrisi(int id)
         {
