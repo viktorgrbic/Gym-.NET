@@ -4,6 +4,7 @@
     {
         ITrenerRepository Treneri { get; }
         ITreningRepository Treninzi { get; }
+        IClanRepository Clanovi { get; }
 
         Task<int> SacuvajAsync();
     }

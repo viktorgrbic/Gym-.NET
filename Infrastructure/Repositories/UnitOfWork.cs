@@ -9,12 +9,14 @@ namespace Infrastructure.Repositories
 
         public ITrenerRepository Treneri { get; }
         public ITreningRepository Treninzi { get; }
+        public IClanRepository Clanovi { get; }
 
         public UnitOfWork(TeretanaContext context)
         {
             _context = context;
             Treneri = new TrenerRepository(context);
             Treninzi = new TreningRepository(context);
+            Clanovi = new ClanRepository(context);
         }
 
         public async Task<int> SacuvajAsync() => await _context.SaveChangesAsync();
