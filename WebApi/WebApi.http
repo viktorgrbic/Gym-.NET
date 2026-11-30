@@ -2,4 +2,65 @@
 
 
 
-###
+
+### Svi treneri (200)
+GET {{WebApi_HostAddress}}/api/treneri
+
+### Trener po id (200)
+GET {{WebApi_HostAddress}}/api/treneri/1
+
+### Ne postoji (404)
+GET {{WebApi_HostAddress}}/api/treneri/999
+
+### Id 4 je clan, ne trener (404)
+GET {{WebApi_HostAddress}}/api/treneri/4
+
+### Novi trener (201)
+POST {{WebApi_HostAddress}}/api/treneri
+Content-Type: application/json
+
+{
+  "ime": "Ana",
+  "prezime": "Petrović",
+  "email": "ana.petrovic@teretana.rs",
+  "specijalnost": "Boks"
+}
+
+### Validacija (400, greske po poljima)
+POST {{WebApi_HostAddress}}/api/treneri
+Content-Type: application/json
+
+{
+  "ime": "",
+  "prezime": "",
+  "email": "nije-email",
+  "specijalnost": ""
+}
+
+### Zauzet email (400)
+POST {{WebApi_HostAddress}}/api/treneri
+Content-Type: application/json
+
+{
+  "ime": "Neko",
+  "prezime": "Drugi",
+  "email": "milan.stankovic@teretana.rs",
+  "specijalnost": "Boks"
+}
+
+### Izmena (200) - stavi id koji je vratio POST
+PUT {{WebApi_HostAddress}}/api/treneri/9
+Content-Type: application/json
+
+{
+  "ime": "Ana",
+  "prezime": "Petrović",
+  "email": "ana.petrovic@teretana.rs",
+  "specijalnost": "Boks i kondicija"
+}
+
+### Brisanje trenera koji ima treninge (400)
+DELETE {{WebApi_HostAddress}}/api/treneri/1
+
+### Brisanje novog trenera (204) - id koji je vratio POST
+DELETE {{WebApi_HostAddress}}/api/treneri/9
