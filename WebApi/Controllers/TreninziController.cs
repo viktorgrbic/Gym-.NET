@@ -1,0 +1,55 @@
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using WebApi.DTOs;
+using WebApi.Features.Treninzi.Commands;
+using WebApi.Features.Treninzi.Queries;
+
+namespace WebApi.Controllers    
+{
+    [ApiController]
+    [Route("api/treninzi")]
+    public class TreninziController : ControllerBase
+    {
+        private readonly IMediator _mediator;
+
+        public TreninziController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<List<TreningDto>>> VratiSve()
+        {
+            var treninzi = await _mediator.Send(new VratiSveTreningeQuery());
+            return Ok(treninzi);
+        }
+
+        [HttpGet("{id:int}")]
+        public async Task<ActionResult<TreningDto>> VratiPoId(int id)
+        {
+            var trening = await _mediator.Send(new VratiTreningPoIdQuery(id));
+            return Ok(trening);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<TreningDto>> Kreiraj(KreirajTreningDto dto)
+        {
+            var trening = await _mediator.Send(new KreirajTreningCommand(dto));
+            return CreatedAtAction(nameof(VratiPoId), new { id = trening.Id }, trening);
+        }
+
+        [HttpPut("{id:int}")]
+        public async Task<ActionResult<TreningDto>> Izmeni(int id, IzmeniTreningDto dto)
+        {
+            var trening = await _mediator.Send(new IzmeniTreningCommand(id, dto));
+            return Ok(trening);
+        }
+
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Obrisi(int id)
+        {
+            await _mediator.Send(new ObrisiTreningCommand(id));
+            return NoContent();
+        }
+    }
+}
