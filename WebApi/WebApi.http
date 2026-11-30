@@ -1,19 +1,25 @@
 @WebApi_HostAddress = http://localhost:5287
+@token = OVDE_NALEPI_TOKEN_IZ_PRIJAVE
 
 ### Svi treneri (200)
 GET {{WebApi_HostAddress}}/api/treneri
+Authorization: Bearer {{token}}
 
 ### Trener po id (200)
 GET {{WebApi_HostAddress}}/api/treneri/1
+Authorization: Bearer {{token}}
 
 ### Ne postoji (404)
 GET {{WebApi_HostAddress}}/api/treneri/999
+Authorization: Bearer {{token}}
 
 ### Id 4 je clan, ne trener (404)
 GET {{WebApi_HostAddress}}/api/treneri/4
+Authorization: Bearer {{token}}
 
 ### Novi trener (201)
 POST {{WebApi_HostAddress}}/api/treneri
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -25,6 +31,7 @@ Content-Type: application/json
 
 ### Validacija (400, greske po poljima)
 POST {{WebApi_HostAddress}}/api/treneri
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -36,6 +43,7 @@ Content-Type: application/json
 
 ### Zauzet email (400)
 POST {{WebApi_HostAddress}}/api/treneri
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -47,6 +55,7 @@ Content-Type: application/json
 
 ### Izmena (200) - stavi id koji je vratio POST
 PUT {{WebApi_HostAddress}}/api/treneri/9
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -58,23 +67,29 @@ Content-Type: application/json
 
 ### Brisanje trenera koji ima treninge (400)
 DELETE {{WebApi_HostAddress}}/api/treneri/1
+Authorization: Bearer {{token}}
 
 ### Brisanje novog trenera (204) - id koji je vratio POST
 DELETE {{WebApi_HostAddress}}/api/treneri/9
+Authorization: Bearer {{token}}
 
 ### ===== TRENINZI =====
 
 ### Svi treninzi (200)
 GET {{WebApi_HostAddress}}/api/treninzi
+Authorization: Bearer {{token}}
 
 ### Trening po id (200)
 GET {{WebApi_HostAddress}}/api/treninzi/1
+Authorization: Bearer {{token}}
 
 ### Ne postoji (404)
 GET {{WebApi_HostAddress}}/api/treninzi/999
+Authorization: Bearer {{token}}
 
 ### Novi trening (201)
 POST {{WebApi_HostAddress}}/api/treninzi
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -87,6 +102,7 @@ Content-Type: application/json
 
 ### Validacija (400): prazan naziv, prosli datum, trajanje 5, kapacitet 0
 POST {{WebApi_HostAddress}}/api/treninzi
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -99,6 +115,7 @@ Content-Type: application/json
 
 ### Trener ne postoji (404)
 POST {{WebApi_HostAddress}}/api/treninzi
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -111,6 +128,7 @@ Content-Type: application/json
 
 ### Trener zauzet (400): Milan ima Jutarnju jogu 3.12. od 7:00 do 8:00
 POST {{WebApi_HostAddress}}/api/treninzi
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -123,6 +141,7 @@ Content-Type: application/json
 
 ### Izmena (200) - id koji je vratio POST
 PUT {{WebApi_HostAddress}}/api/treninzi/8
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -135,6 +154,7 @@ Content-Type: application/json
 
 ### Kapacitet manji od aktivnih rezervacija (400): Spinning ima 3 aktivne
 PUT {{WebApi_HostAddress}}/api/treninzi/3
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -147,32 +167,41 @@ Content-Type: application/json
 
 ### Brisanje treninga sa rezervacijama (400): trening 1 ima jednu otkazanu
 DELETE {{WebApi_HostAddress}}/api/treninzi/1
+Authorization: Bearer {{token}}
 
 ### Brisanje novog treninga (204) - id koji je vratio POST
 DELETE {{WebApi_HostAddress}}/api/treninzi/8
+Authorization: Bearer {{token}}
 
 ### ===== PRETRAGA =====
 
 ### Svi buduci treninzi (200)
 GET {{WebApi_HostAddress}}/api/treninzi/pretraga
+Authorization: Bearer {{token}}
 
 ### Posle 18h sa slobodnim mestima (200) - Spinning (pun) NE sme da se pojavi
 GET {{WebApi_HostAddress}}/api/treninzi/pretraga?posleSata=18&samoSlobodni=true
+Authorization: Bearer {{token}}
 
 ### Po nazivu (200)
 GET {{WebApi_HostAddress}}/api/treninzi/pretraga?naziv=joga
+Authorization: Bearer {{token}}
 
 ### Treninzi trenera 2 (200)
 GET {{WebApi_HostAddress}}/api/treninzi/pretraga?trenerId=2
+Authorization: Bearer {{token}}
 
 ### Period zakljucno sa 4.12. (200) - joga, funkcionalni, spinning
 GET {{WebApi_HostAddress}}/api/treninzi/pretraga?datumOd=2026-12-01&datumDo=2026-12-04
+Authorization: Bearer {{token}}
 
 ### Nema rezultata (200, prazna lista)
 GET {{WebApi_HostAddress}}/api/treninzi/pretraga?naziv=plivanje
+Authorization: Bearer {{token}}
 
 ### Validacija (400)
 GET {{WebApi_HostAddress}}/api/treninzi/pretraga?posleSata=25&datumOd=2026-12-10&datumDo=2026-12-01
+Authorization: Bearer {{token}}
 
 
 ### ===== AUTH =====
@@ -227,4 +256,4 @@ GET {{WebApi_HostAddress}}/api/auth/ja
 
 ### Sa tokenom (200) - zameni TOKEN tokenom iz prijave
 GET {{WebApi_HostAddress}}/api/auth/ja
-Authorization: Bearer TOKEN
+Authorization: Bearer {{token}}
