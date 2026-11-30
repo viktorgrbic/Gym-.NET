@@ -31,6 +31,20 @@ namespace WebApi.Controllers
             return Ok(trening);
         }
 
+        [HttpGet("pretraga")]
+        public async Task<ActionResult<List<TreningPretragaDto>>> Pretrazi(
+            [FromQuery] string? naziv,
+            [FromQuery] int? trenerId,
+            [FromQuery] DateTime? datumOd,
+            [FromQuery] DateTime? datumDo,
+            [FromQuery] int? posleSata,
+            [FromQuery] bool samoSlobodni = false)
+        {
+            var rezultat = await _mediator.Send(new PretraziTreningeQuery(
+                naziv, trenerId, datumOd, datumDo, posleSata, samoSlobodni));
+            return Ok(rezultat);
+        }
+
         [HttpPost]
         public async Task<ActionResult<TreningDto>> Kreiraj(KreirajTreningDto dto)
         {

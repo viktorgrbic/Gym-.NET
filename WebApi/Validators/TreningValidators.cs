@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using WebApi.Features.Treninzi.Commands;
+using WebApi.Features.Treninzi.Queries;
 
 namespace WebApi.Validators
 {
@@ -44,6 +45,25 @@ namespace WebApi.Validators
 
             RuleFor(x => x.Trening.TrenerId)
                 .GreaterThan(0).WithMessage("Trener je obavezan.");
+        }
+    }
+
+    public class PretraziTreningeValidator : AbstractValidator<PretraziTreningeQuery>
+    {
+        public PretraziTreningeValidator()
+        {
+            RuleFor(x => x.PosleSata)
+                .InclusiveBetween(0, 23).WithMessage("Sat mora biti od 0 do 23.")
+                .When(x => x.PosleSata.HasValue);
+
+            RuleFor(x => x.TrenerId)
+                .GreaterThan(0).WithMessage("Id trenera mora biti pozitivan.")
+                .When(x => x.TrenerId.HasValue);
+
+            RuleFor(x => x.DatumDo)
+                .Must((upit, datumDo) => datumDo >= upit.DatumOd)
+                .WithMessage("Datum do ne može biti pre datuma od.")
+                .When(x => x.DatumOd.HasValue && x.DatumDo.HasValue);
         }
     }
 }

@@ -61,3 +61,26 @@ DELETE {{WebApi_HostAddress}}/api/treneri/1
 
 ### Brisanje novog trenera (204) - id koji je vratio POST
 DELETE {{WebApi_HostAddress}}/api/treneri/9
+
+### ===== PRETRAGA =====
+
+### Svi buduci treninzi (200)
+GET {{WebApi_HostAddress}}/api/treninzi/pretraga
+
+### Posle 18h sa slobodnim mestima (200) - Spinning (pun) NE sme da se pojavi
+GET {{WebApi_HostAddress}}/api/treninzi/pretraga?posleSata=18&samoSlobodni=true
+
+### Po nazivu (200)
+GET {{WebApi_HostAddress}}/api/treninzi/pretraga?naziv=joga
+
+### Treninzi trenera 2 (200)
+GET {{WebApi_HostAddress}}/api/treninzi/pretraga?trenerId=2
+
+### Period zakljucno sa 4.12. (200) - joga, funkcionalni, spinning
+GET {{WebApi_HostAddress}}/api/treninzi/pretraga?datumOd=2026-12-01&datumDo=2026-12-04
+
+### Nema rezultata (200, prazna lista)
+GET {{WebApi_HostAddress}}/api/treninzi/pretraga?naziv=plivanje
+
+### Validacija (400)
+GET {{WebApi_HostAddress}}/api/treninzi/pretraga?posleSata=25&datumOd=2026-12-10&datumDo=2026-12-01
