@@ -6,5 +6,7 @@ namespace Domain.Interfaces
     {
         Task<Trener?> VratiSaTreninzimaAsync(int id);
         Task<bool> EmailPostojiAsync(string email);
+
+        Task<Trener?> VratiPoEmailuAsync(string email);
     }
 }

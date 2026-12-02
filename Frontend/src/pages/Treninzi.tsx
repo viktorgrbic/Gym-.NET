@@ -23,7 +23,7 @@ import {
 const pocetniFilter: FilterPretrage = { datumOd: danas() };
 
 export default function Treninzi() {
-  const { ima, clan } = useAuth();
+  const { ima, clan, trener } = useAuth();
   const javi = useObavestenja();
   const mozeUredjivati = ima("Admin", "Trener");
   const jeClan = ima("Clan");
@@ -126,11 +126,25 @@ export default function Treninzi() {
         naslov="Treninzi"
         opis="Pretraga po nazivu, treneru, datumu i satu početka. Popunjenost se računa iz aktivnih rezervacija."
         akcija={
-          mozeUredjivati && (
-            <Dugme varijanta="primarno" onClick={() => setForma({ otvorena: true })}>
-              <Plus className="size-4" /> Novi trening
-            </Dugme>
-          )
+          <div className="flex flex-wrap gap-2">
+            {trener && (
+              <Dugme
+                varijanta={filter.trenerId === trener.id ? "primarno" : "obicno"}
+                onClick={() => {
+                  const f = { ...filter, trenerId: filter.trenerId === trener.id ? undefined : trener.id };
+                  setFilter(f);
+                  ucitaj(f);
+                }}
+              >
+                <UserRound className="size-4" /> Moji treninzi
+              </Dugme>
+            )}
+            {mozeUredjivati && (
+              <Dugme varijanta="primarno" onClick={() => setForma({ otvorena: true })}>
+                <Plus className="size-4" /> Novi trening
+              </Dugme>
+            )}
+          </div>
         }
       />
 
@@ -240,6 +254,7 @@ export default function Treninzi() {
                     key={t.id}
                     t={t}
                     rezervisan={rezervisani.has(t.id)}
+                    moj={!!trener && t.trenerId === trener.id}
                     mozeRezervisati={jeClan && !!clan}
                     mozeUredjivati={mozeUredjivati}
                     radi={radiNa === t.id}
@@ -291,6 +306,7 @@ export default function Treninzi() {
 function KarticaTreninga({
   t,
   rezervisan,
+  moj,
   mozeRezervisati,
   mozeUredjivati,
   radi,
@@ -301,6 +317,7 @@ function KarticaTreninga({
 }: {
   t: TreningPretragaDto;
   rezervisan: boolean;
+  moj: boolean;
   mozeRezervisati: boolean;
   mozeUredjivati: boolean;
   radi: boolean;
@@ -318,7 +335,7 @@ function KarticaTreninga({
   return (
     <article
       className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-surface transition-colors ${
-        rezervisan ? "border-lime/50" : "border-line hover:border-line-strong"
+        rezervisan || moj ? "border-lime/50" : "border-line hover:border-line-strong"
       } ${prosao ? "opacity-60" : ""}`}
     >
       <div className="flex gap-4 p-5">
@@ -349,6 +366,7 @@ function KarticaTreninga({
           <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
             <UserRound className="size-3.5" />
             {t.trener}
+            {moj && <Oznaka ton="lime">Vaš trening</Oznaka>}
           </p>
         </div>
       </div>

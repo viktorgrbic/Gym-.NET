@@ -100,7 +100,7 @@ export default function Prijava() {
           <p className="mb-8 mt-2 text-sm text-muted">
             {rezim === "prijava"
               ? "Prijavite se email adresom i lozinkom."
-              : "Registracijom postajete član teretane i odmah možete da rezervišete treninge."}
+              : "Registracijom postajete član teretane i odmah možete da rezervišete treninge. Treneri se registruju emailom koji je uneo administrator."}
           </p>
 
           <form onSubmit={posalji} className="space-y-4">

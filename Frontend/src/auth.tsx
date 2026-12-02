@@ -1,10 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { api, ApiGreska, DOGADJAJ_ODJAVE, KLJUC_SESIJE, type ClanDto, type TokenDto } from "./api";
+import { api, ApiGreska, DOGADJAJ_ODJAVE, KLJUC_SESIJE, type ClanDto, type TokenDto, type TrenerDto } from "./api";
 
 type AuthStanje = {
   sesija: TokenDto | null;
   // undefined = jos se ucitava, null = nalog nije povezan sa clanom
   clan: ClanDto | null | undefined;
+  // trener ciji email odgovara nalogu (samo za ulogu Trener)
+  trener: TrenerDto | null;
   prijavi: (t: TokenDto) => void;
   odjavi: () => void;
   ima: (...uloge: string[]) => boolean;
@@ -74,9 +76,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [sesija]);
 
+  // Trener iz tokena: nalog i zapis trenera povezani su emailom
+  const [trener, setTrener] = useState<TrenerDto | null>(null);
+  useEffect(() => {
+    if (!sesija || !sesija.uloge.includes("Trener")) {
+      setTrener(null);
+      return;
+    }
+    let aktivan = true;
+    const email = sesija.email.toLowerCase();
+    api
+      .treneri()
+      .then((lista) => aktivan && setTrener(lista.find((t) => t.email.toLowerCase() === email) ?? null))
+      .catch(() => aktivan && setTrener(null));
+    return () => {
+      aktivan = false;
+    };
+  }, [sesija]);
+
   const ima = useCallback((...uloge: string[]) => !!sesija && uloge.some((u) => sesija.uloge.includes(u)), [sesija]);
 
-  return <AuthKontekst.Provider value={{ sesija, clan, prijavi, odjavi, ima }}>{children}</AuthKontekst.Provider>;
+  return <AuthKontekst.Provider value={{ sesija, clan, trener, prijavi, odjavi, ima }}>{children}</AuthKontekst.Provider>;
 }
 
 export function useAuth() {

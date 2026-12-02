@@ -14,5 +14,11 @@ namespace Infrastructure.Repositories
 
         public async Task<bool> EmailPostojiAsync(string email) =>
             await _context.Osobe.AnyAsync(o => o.Email == email);
+
+
+
+       
+        public async Task<Trener?> VratiPoEmailuAsync(string email) =>
+            await _dbSet.FirstOrDefaultAsync(t => t.Email == email);
     }
 }

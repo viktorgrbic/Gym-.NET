@@ -35,6 +35,15 @@ namespace WebApi.Features.Auth.Commands
             if (!rezultat.Succeeded)
                 throw new PoslovnoPraviloException(string.Join(" ", rezultat.Errors.Select(e => e.Description)));
 
+            // Ako je admin vec uneo trenera sa ovim emailom, nalog dobija ulogu Trener
+            // i vezuje se za njega preko emaila (clan se tada ne pravi).
+            var trener = await _uow.Treneri.VratiPoEmailuAsync(dto.Email);
+            if (trener != null)
+            {
+                await _userManager.AddToRoleAsync(korisnik, "Trener");
+                return _jwt.NapraviToken(korisnik, new List<string> { "Trener" });
+            }
+
             await _userManager.AddToRoleAsync(korisnik, "Clan");
 
 
