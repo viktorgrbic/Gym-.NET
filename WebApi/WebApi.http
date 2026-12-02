@@ -125,14 +125,14 @@ Content-Type: application/json
   "trenerId": 999
 }
 
-### Trener zauzet (400): Milan ima Jutarnju jogu 3.12. od 7:00 do 8:00
+### Trener zauzet (400): Milan ima Jutarnju jogu 14.1. od 7:00 do 8:00
 POST {{WebApi_HostAddress}}/api/treninzi
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
   "naziv": "Test",
-  "datumIVreme": "2026-12-03T07:30:00",
+  "datumIVreme": "2027-01-14T07:30:00",
   "trajanjeMin": 60,
   "kapacitet": 10,
   "trenerId": 1
@@ -158,7 +158,7 @@ Content-Type: application/json
 
 {
   "naziv": "Spinning",
-  "datumIVreme": "2026-12-04T19:00:00",
+  "datumIVreme": "2027-01-15T19:00:00",
   "trajanjeMin": 45,
   "kapacitet": 2,
   "trenerId": 2
@@ -190,8 +190,8 @@ Authorization: Bearer {{token}}
 GET {{WebApi_HostAddress}}/api/treninzi/pretraga?trenerId=2
 Authorization: Bearer {{token}}
 
-### Period zakljucno sa 4.12. (200) - joga, funkcionalni, spinning
-GET {{WebApi_HostAddress}}/api/treninzi/pretraga?datumOd=2026-12-01&datumDo=2026-12-04
+### Period zakljucno sa 15.1. (200) - joga, funkcionalni, spinning
+GET {{WebApi_HostAddress}}/api/treninzi/pretraga?datumOd=2027-01-12&datumDo=2027-01-15
 Authorization: Bearer {{token}}
 
 ### Nema rezultata (200, prazna lista)
@@ -239,15 +239,6 @@ Content-Type: application/json
 {
   "email": "test.clan@example.com",
   "lozinka": "test123"
-}
-
-### Prijava korisnika - obrisi
-POST {{WebApi_HostAddress}}/api/auth/prijava
-Content-Type: application/json
-
-{
-  "email": "milan.stankovic@teretana.rs",
-  "lozinka": "jovo2005!"
 }
 
 ### Pogresna lozinka (401)

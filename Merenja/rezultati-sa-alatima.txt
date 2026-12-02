@@ -1,0 +1,153 @@
+===SERIJA 1=== (02.12.2026. 19:12)
+P1: {
+  "odgovor": "Evo treninga koji počinju posle\u202F18\u202Fh i još uvek imaju slobodna mesta:\n\n| Naziv | Datum & vreme | Slobodno mesta | Trener |\n|-------|---------------|----------------|--------|\n| Funkcionalni trening | 03.12.2026.\u202F18:30 | 8 | Ivana Savić |\n| Pilates | 07.12.2026.\u202F19:30 | 12 | Milan Stanković |\n| Trening snage | 08.12.2026.\u202F20:00 | 11 | Dušan Nikolić |\n| HIIT | 09.12.2026.\u202F18:00 | 10 | Ivana Savić |\n| CrossFit | 10.12.2026.\u202F18:30 | 8 | Dušan Nikolić |\n\nSvi su još uvek dostupni za rezervaciju. \uD83D\uDE80",
+  "pozvaniAlati": [
+    {
+      "alat": "pretrazi_treninge",
+      "parametri": "{\"posleSata\":18,\"samoSaSlobodnimMestima\":true}"
+    }
+  ],
+  "trajanjeMs": 1440
+}
+
+P2: {
+  "odgovor": "Trener Dušan Nikolić vodi sledeće treninge:\n\n- **Trening snage** – 08.12.2026. u 20:00  \n- **CrossFit** – 10.12.2026. u 18:30",
+  "pozvaniAlati": [
+    {
+      "alat": "pretrazi_treninge",
+      "parametri": "{\"datumDo\":null,\"datumOd\":null,\"naziv\":null,\"posleSata\":null,\"samoSaSlobodnimMestima\":false,\"trenerId\":null}"
+    }
+  ],
+  "trajanjeMs": 1301
+}
+
+P3: {
+  "odgovor": "Član\u202F#4 je prijavljen na sledeće treninge:\n\n- **Funkcionalni trening** – 03.12.2026. u 18:30 (status: aktivna)\n- **Spinning** – 04.12.2026. u 19:00 (status: aktivna)",
+  "pozvaniAlati": [
+    {
+      "alat": "vrati_rezervacije_clana",
+      "parametri": "{\"clanId\":4}"
+    }
+  ],
+  "trajanjeMs": 841
+}
+
+P4: {
+  "odgovor": "Ivana Savić ima najviše treninga ove nedelje.",
+  "pozvaniAlati": [
+    {
+      "alat": "pretrazi_treninge",
+      "parametri": "{\"datumDo\":\"2026-12-06\",\"datumOd\":\"2026-11-30\"}"
+    }
+  ],
+  "trajanjeMs": 856
+}
+
+P5: {
+  "odgovor": "Nažalost, nemam pristup tim podacima.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 314
+}
+
+
+
+===SERIJA 2=== (02.12.2026. 19:16)
+P1: {
+  "odgovor": "Evo treninga koji počinju posle\u202F18\u202Fh i još uvek imaju slobodna mesta:\n\n| Naziv | Datum & vreme | Trajanje | Kapacitet | Slob. mesta | Trener |\n|------|----------------|----------|-----------|-------------|--------|\n| Funkcionalni trening | 03.12.2026.\u202F18:30 | 45\u202Fmin | 10 | 8 | Ivana Savić |\n| Pilates | 07.12.2026.\u202F19:30 | 60\u202Fmin | 12 | 12 | Milan Stanković |\n| Trening snage | 08.12.2026.\u202F20:00 | 60\u202Fmin | 12 | 11 | Dušan Nikolić |\n| HIIT | 09.12.2026.\u202F18:00 | 40\u202Fmin | 10 | 10 | Ivana Savić |\n| CrossFit | 10.12.2026.\u202F18:30 | 60\u202Fmin | 8 | 8 | Dušan Nikolić |\n\nSvi ovi termini još uvek imaju slobodnih mesta. Javite ako želite rezervaciju!",
+  "pozvaniAlati": [
+    {
+      "alat": "pretrazi_treninge",
+      "parametri": "{\"posleSata\":18,\"samoSaSlobodnimMestima\":true}"
+    }
+  ],
+  "trajanjeMs": 1824
+}
+
+P2: {
+  "odgovor": "Trener Dušan Nikolić vodi sledeće treninge:\n\n- **Trening snage** – 08.12.2026. u 20:00  \n- **CrossFit** – 10.12.2026. u 18:30",
+  "pozvaniAlati": [
+    {
+      "alat": "pretrazi_treninge",
+      "parametri": "{\"datumOd\":\"2026-12-02\"}"
+    }
+  ],
+  "trajanjeMs": 1671
+}
+
+P3: {
+  "odgovor": "Član\u202F#4 je prijavljen na sledeće treninge (status\u202F„Aktivna”):\n\n- **Funkcionalni trening** – 03.12.2026. u\u202F18:30  \n- **Spinning** – 04.12.2026. u\u202F19:00",
+  "pozvaniAlati": [
+    {
+      "alat": "vrati_rezervacije_clana",
+      "parametri": "{\"clanId\":4}"
+    }
+  ],
+  "trajanjeMs": 965
+}
+
+P4: {
+  "odgovor": "Trenerka Ivana Savić ima najviše treninga ove nedelje.",
+  "pozvaniAlati": [
+    {
+      "alat": "pretrazi_treninge",
+      "parametri": "{\"datumDo\":\"2026-12-06\",\"datumOd\":\"2026-11-30\"}"
+    }
+  ],
+  "trajanjeMs": 1174
+}
+
+P5: {
+  "odgovor": "Nažalost, nemam pristup podacima o broju članova sa Premium članarinom. Za tačnu informaciju najbolje je da se obratite upravi teretane.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 638
+}
+
+===SERIJA 3=== (02.12.2026. 19:20)
+P1: {
+  "odgovor": "Treninzi posle 18\u202Fh sa slobodnim mestima:\n\n| Naziv | Datum i vreme | Slobodno mesta |\n|-------|----------------|----------------|\n| Funkcionalni trening | 03.12.2026. u 18:30 | 8 |\n| Pilates | 07.12.2026. u 19:30 | 12 |\n| Trening snage | 08.12.2026. u 20:00 | 11 |\n| HIIT | 09.12.2026. u 18:00 | 10 |\n| CrossFit | 10.12.2026. u 18:30 | 8",
+  "pozvaniAlati": [
+    {
+      "alat": "pretrazi_treninge",
+      "parametri": "{\"posleSata\":18,\"samoSaSlobodnimMestima\":true}"
+    }
+  ],
+  "trajanjeMs": 1698
+}
+
+P2: {
+  "odgovor": "Molim vas, navedite ID trenera Dušana Nikolića da bih mogao da proverim koje treninge vodi.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 1093
+}
+
+P3: {
+  "odgovor": "Član\u202FID\u202F4 je prijavljen na:\n\n- **Funkcionalni trening** – 03.12.2026. u\u202F18:30  \n- **Spinning** – 04.12.2026. u\u202F19:00  \n\nOba su aktivna rezervacija.",
+  "pozvaniAlati": [
+    {
+      "alat": "vrati_rezervacije_clana",
+      "parametri": "{\"clanId\":4}"
+    }
+  ],
+  "trajanjeMs": 1016
+}
+
+P4: {
+  "odgovor": "U ovoj nedelji oba trenera — Milan Stanković i Ivana Savić — imaju po jedan trening, tako da imaju isti broj treninga.",
+  "pozvaniAlati": [
+    {
+      "alat": "pretrazi_treninge",
+      "parametri": "{\"datumDo\":\"2026-12-03\",\"datumOd\":\"2026-11-27\"}"
+    },
+    {
+      "alat": "pretrazi_treninge",
+      "parametri": "{\"datumDo\":\"2026-12-03\",\"datumOd\":\"2026-11-30\"}"
+    }
+  ],
+  "trajanjeMs": 2342
+}
+
+P5: {
+  "odgovor": "Nažalost, nemam pristup podacima o broju članova sa Premium članarinom.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 548
+}
