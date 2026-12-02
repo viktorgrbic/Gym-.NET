@@ -1,9 +1,10 @@
-﻿using System.Security.Claims;
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using WebApi.DTOs;
 using WebApi.Features.Auth.Commands;
+using WebApi.Features.Clanovi.Queries; 
 
 namespace WebApi.Controllers
 {
@@ -50,6 +51,15 @@ namespace WebApi.Controllers
                 Email = User.FindFirstValue(ClaimTypes.Email),
                 Uloge = User.FindAll(ClaimTypes.Role).Select(c => c.Value)
             });
+        }
+
+        [Authorize]
+        [HttpGet("ja/clan")]
+        public async Task<ActionResult<ClanDto>> MojClan()
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email)!;
+            var clan = await _mediator.Send(new VratiClanPoEmailuQuery(email));
+            return Ok(clan);
         }
     }
 }

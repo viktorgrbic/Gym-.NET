@@ -9,5 +9,8 @@ namespace Domain.Interfaces
     {
         Task<Clan?> VratiSaRezervacijamaAsync(int id);
         Task<bool> EmailPostojiAsync(string email, int izuzmiId = 0);
+
+
+        Task<Clan?> VratiPoEmailuAsync(string email);
     }
 }

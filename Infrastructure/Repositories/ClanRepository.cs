@@ -16,5 +16,9 @@ namespace Infrastructure.Repositories
 
         // proverava sve osobe i trenere jer je email jedinstven u celoj tabeli Osobe
         public async Task<bool> EmailPostojiAsync(string email, int izuzmiId = 0) => await _context.Osobe.AnyAsync(o => o.Email == email && o.Id != izuzmiId);
+
+
+        // trazi clana po emailu (veza naloga iz tokena i zapisa clana)
+        public async Task<Clan?> VratiPoEmailuAsync(string email) => await _dbSet.FirstOrDefaultAsync(c => c.Email == email);
     }
 }
