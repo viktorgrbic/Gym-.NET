@@ -1,6 +1,5 @@
 @WebApi_HostAddress = http://localhost:5287
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTU4ZTUwMi1iZWY2LTQ1MjktYTkxNi1jM2E1ZmUyMGRiZjgiLCJlbWFpbCI6InRlc3QuY2xhbkBleGFtcGxlLmNvbSIsImp0aSI6IjM5NTEwNzczLWYzYjktNGQ5ZC1hMTFhLWU1NDhhZGExNmJjOSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNsYW4iLCJleHAiOjE3OTYyMzUwNjksImlzcyI6IlRlcmV0YW5hIiwiYXVkIjoiVGVyZXRhbmFLbGlqZW50aSJ9.TGGddwzB3itHwEm3MuBqi-UqgTLLI86LfwnkDDcUbTU
-
+@token = OVDE_NALEPI_TOKEN_IZ_PRIJAVE
 ### Svi treneri (200)
 GET {{WebApi_HostAddress}}/api/treneri
 Authorization: Bearer {{token}}

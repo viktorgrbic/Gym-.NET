@@ -74,11 +74,11 @@ namespace WebApi.Services
             CancellationToken cancellationToken = default)
         {
             return await _mediator.Send(
-    new PretraziTreningeQuery(naziv, trenerId,
+        new PretraziTreningeQuery(naziv, trenerId,
         datumOd?.ToDateTime(TimeOnly.MinValue),
         datumDo?.ToDateTime(TimeOnly.MinValue),
         posleSata, samoSaSlobodnimMestima),
-    cancellationToken);
+        cancellationToken);
         }
     }
 }
