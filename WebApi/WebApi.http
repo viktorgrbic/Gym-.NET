@@ -1,5 +1,5 @@
 @WebApi_HostAddress = http://localhost:5287
-@token = OVDE_NALEPI_TOKEN_IZ_PRIJAVE
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzZTY1ZDliMi1kNDUyLTQ4ZDMtYmM0NC0yMDUxMmRlNGFhNjkiLCJlbWFpbCI6Im1pbGFuLnN0YW5rb3ZpY0B0ZXJldGFuYS5ycyIsImp0aSI6ImM2MGI1ZDgyLWY5YTUtNDcwOC1hNWYzLTNiZWU4N2E4OTI1ZiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlRyZW5lciIsImV4cCI6MTc5NjIzODY4OCwiaXNzIjoiVGVyZXRhbmEiLCJhdWQiOiJUZXJldGFuYUtsaWplbnRpIn0._ixEmL4odGUCfKzl3py6wT64k1l6WJI4zfzPJFuh9As
 ### Svi treneri (200)
 GET {{WebApi_HostAddress}}/api/treneri
 Authorization: Bearer {{token}}
@@ -241,6 +241,15 @@ Content-Type: application/json
   "lozinka": "test123"
 }
 
+### Prijava korisnika - obrisi
+POST {{WebApi_HostAddress}}/api/auth/prijava
+Content-Type: application/json
+
+{
+  "email": "milan.stankovic@teretana.rs",
+  "lozinka": "jovo2005!"
+}
+
 ### Pogresna lozinka (401)
 POST {{WebApi_HostAddress}}/api/auth/prijava
 Content-Type: application/json
@@ -301,6 +310,13 @@ Content-Type: application/json
   "koristiAlate": true
 }
 
+### Alat 2 test
+POST {{WebApi_HostAddress}}/api/asistent
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "pitanje": "Na koje treninge je prijavljen član sa id 4?", "koristiAlate": true }
+
 
 ### ========== MERENJE - BEZ ALATA (dan 6) ==========
 
@@ -338,3 +354,41 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 { "pitanje": "Koliko članova ima Premium članarinu?", "koristiAlate": false }
+
+
+### ========== MERENJE - SA ALATIMA (dan 6) ==========
+
+### P1
+POST {{WebApi_HostAddress}}/api/asistent
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "pitanje": "Koji treninzi posle 18h imaju slobodnih mesta?", "koristiAlate": true }
+
+### P2
+POST {{WebApi_HostAddress}}/api/asistent
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "pitanje": "Koje treninge vodi trener Dušan Nikolić?", "koristiAlate": true }
+
+### P3
+POST {{WebApi_HostAddress}}/api/asistent
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "pitanje": "Na koje treninge je prijavljen član sa id 4?", "koristiAlate": true }
+
+### P4
+POST {{WebApi_HostAddress}}/api/asistent
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "pitanje": "Koji trener ima najviše treninga ove nedelje?", "koristiAlate": true }
+
+### P5
+POST {{WebApi_HostAddress}}/api/asistent
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "pitanje": "Koliko članova ima Premium članarinu?", "koristiAlate": true }

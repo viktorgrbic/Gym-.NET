@@ -5,6 +5,7 @@ using MediatR;
 using Microsoft.Extensions.AI;
 using WebApi.DTOs;
 using WebApi.Features.Treninzi.Queries;
+using WebApi.Features.Rezervacije.Queries;
 
 namespace WebApi.Services
 {
@@ -36,8 +37,10 @@ namespace WebApi.Services
             {
                 opcije.Tools = new List<AITool>
                 {
-                    AIFunctionFactory.Create(PretraziTreningeAsync, "pretrazi_treninge")
+                    AIFunctionFactory.Create(PretraziTreningeAsync, "pretrazi_treninge"),
+                    AIFunctionFactory.Create(VratiRezervacijeClanaAsync, "vrati_rezervacije_clana")
                 };
+
             }
 
             //Model ne pristupa bazi direktno, može samo kroz upite koje smo mu mi dozvolili.
@@ -79,6 +82,15 @@ namespace WebApi.Services
         datumDo?.ToDateTime(TimeOnly.MinValue),
         posleSata, samoSaSlobodnimMestima),
         cancellationToken);
+        }
+
+        // ALAT 2: rezervacije jednog clana (salje postojeci MediatR upit VratiRezervacijeClanaQuery)
+        [Description("Vraca sve rezervacije jednog clana teretane: naziv treninga, datum i vreme treninga, datum rezervacije i status (Aktivna ili Otkazana).")]
+        private async Task<List<RezervacijaDto>> VratiRezervacijeClanaAsync(
+            [Description("Id clana")] int clanId,
+            CancellationToken cancellationToken = default)
+        {
+            return await _mediator.Send(new VratiRezervacijeClanaQuery(clanId), cancellationToken);
         }
     }
 }
