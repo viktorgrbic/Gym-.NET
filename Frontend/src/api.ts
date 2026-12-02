@@ -1,6 +1,7 @@
 // Tipovi odgovaraju DTO-ovima iz WebApi (System.Text.Json salje imena u camelCase)
 
 export type TokenDto = { token: string; istice: string; email: string; uloge: string[] };
+export type RegistracijaUlaz = { email: string; lozinka: string; ime: string; prezime: string; tipClanarine: string };
 
 export type TrenerDto = { id: number; ime: string; prezime: string; email: string; specijalnost: string };
 export type TrenerUlaz = Omit<TrenerDto, "id">;
@@ -139,8 +140,7 @@ function upit(filter: FilterPretrage): string {
 export const api = {
   // Nalozi
   prijava: (email: string, lozinka: string) => zahtev<TokenDto>("POST", "/api/auth/prijava", { email, lozinka }),
-  registracija: (email: string, lozinka: string) =>
-    zahtev<TokenDto>("POST", "/api/auth/registracija", { email, lozinka }),
+  registracija: (d: RegistracijaUlaz) => zahtev<TokenDto>("POST", "/api/auth/registracija", d),
   mojClan: () => zahtev<ClanDto>("GET", "/api/auth/ja/clan"),
 
   // Treneri

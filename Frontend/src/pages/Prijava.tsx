@@ -4,7 +4,7 @@ import { ArrowRight, Bot, CalendarCheck, ShieldCheck } from "lucide-react";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { Logo } from "../components/Layout";
-import { Dugme, GreskaPanel, Polje, Unos } from "../components/ui";
+import { Dugme, GreskaPanel, Izbor, Polje, Unos } from "../components/ui";
 
 export default function Prijava() {
   const { sesija, prijavi } = useAuth();
@@ -12,6 +12,9 @@ export default function Prijava() {
   const [rezim, setRezim] = useState<"prijava" | "registracija">("prijava");
   const [email, setEmail] = useState("");
   const [lozinka, setLozinka] = useState("");
+  const [ime, setIme] = useState("");
+  const [prezime, setPrezime] = useState("");
+  const [tipClanarine, setTipClanarine] = useState("Osnovna");
   const [radi, setRadi] = useState(false);
   const [greska, setGreska] = useState<unknown>(null);
 
@@ -22,7 +25,10 @@ export default function Prijava() {
     setRadi(true);
     setGreska(null);
     try {
-      const token = rezim === "prijava" ? await api.prijava(email, lozinka) : await api.registracija(email, lozinka);
+      const token =
+        rezim === "prijava"
+          ? await api.prijava(email, lozinka)
+          : await api.registracija({ email, lozinka, ime, prezime, tipClanarine });
       prijavi(token);
       navigacija("/", { replace: true });
     } catch (g) {
@@ -94,10 +100,29 @@ export default function Prijava() {
           <p className="mb-8 mt-2 text-sm text-muted">
             {rezim === "prijava"
               ? "Prijavite se email adresom i lozinkom."
-              : "Novi nalog dobija ulogu člana. Ako email odgovara članu teretane, nalog se sa njim automatski povezuje."}
+              : "Registracijom postajete član teretane i odmah možete da rezervišete treninge."}
           </p>
 
           <form onSubmit={posalji} className="space-y-4">
+            {rezim === "registracija" && (
+              <>
+                <div className="grid grid-cols-2 gap-3">
+                  <Polje oznaka="Ime">
+                    <Unos required autoComplete="given-name" value={ime} onChange={(e) => setIme(e.target.value)} />
+                  </Polje>
+                  <Polje oznaka="Prezime">
+                    <Unos required autoComplete="family-name" value={prezime} onChange={(e) => setPrezime(e.target.value)} />
+                  </Polje>
+                </div>
+                <Polje oznaka="Članarina">
+                  <Izbor value={tipClanarine} onChange={(e) => setTipClanarine(e.target.value)}>
+                    <option>Osnovna</option>
+                    <option>Premium</option>
+                    <option>Studentska</option>
+                  </Izbor>
+                </Polje>
+              </>
+            )}
             <Polje oznaka="Email">
               <Unos type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             </Polje>

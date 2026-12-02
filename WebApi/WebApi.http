@@ -211,7 +211,10 @@ Content-Type: application/json
 
 {
   "email": "test.clan@example.com",
-  "lozinka": "test123"
+  "lozinka": "test123",
+  "ime": "Petar",
+  "prezime": "Petrović",
+  "tipClanarine": "Osnovna"
 }
 
 ### Ponovna registracija istog emaila (400)
@@ -220,7 +223,10 @@ Content-Type: application/json
 
 {
   "email": "test.clan@example.com",
-  "lozinka": "test123"
+  "lozinka": "test123",
+  "ime": "Petar",
+  "prezime": "Petrović",
+  "tipClanarine": "Osnovna"
 }
 
 ### Slaba lozinka (400)
@@ -229,7 +235,10 @@ Content-Type: application/json
 
 {
   "email": "drugi@example.com",
-  "lozinka": "abc"
+  "lozinka": "abc",
+  "ime": "Drugi",
+  "prezime": "Korisnik",
+  "tipClanarine": "Osnovna"
 }
 
 ### Prijava (200) - kopiraj "token" iz odgovora
@@ -392,9 +401,12 @@ Content-Type: application/json
 
 {
   "email": "ana.petrovic@example.com",
-  "lozinka": "test123"
+  "lozinka": "test123",
+  "ime": "Ana",
+  "prezime": "Petrović",
+  "tipClanarine": "Osnovna"
 }
 
-### Moj clan (200) - sa Aninim tokenom vraca clana id 5; sa tokenom test.clan vraca 404
+### Moj clan (200) - sa Aninim tokenom vraca clana id 5; sa tokenom test.clan vraca njegovog novog clana (registracija ga je napravila)
 GET {{WebApi_HostAddress}}/api/auth/ja/clan
 Authorization: Bearer {{token}}

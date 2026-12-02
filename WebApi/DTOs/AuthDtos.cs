@@ -1,6 +1,6 @@
 ﻿namespace WebApi.DTOs
 {
-    public record RegistracijaDto(string Email, string Lozinka);
+    public record RegistracijaDto(string Email, string Lozinka, string Ime, string Prezime, string TipClanarine);
 
     public record PrijavaDto(string Email, string Lozinka);
 

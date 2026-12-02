@@ -15,6 +15,13 @@ namespace WebApi.Validators
                 .NotEmpty().WithMessage("Lozinka je obavezna.")
                 .MinimumLength(6).WithMessage("Lozinka mora imati najmanje 6 karaktera.")
                 .Matches("[0-9]").WithMessage("Lozinka mora sadržati bar jednu cifru.");
+
+
+            RuleFor(x => x.Nalog.Ime).NotEmpty().MaximumLength(50);
+            RuleFor(x => x.Nalog.Prezime).NotEmpty().MaximumLength(50);
+            RuleFor(x => x.Nalog.TipClanarine)
+                .Must(t => KreirajClanValidator.DozvoljeniTipovi.Contains(t))
+                .WithMessage("Tip članarine mora biti: Osnovna, Premium ili Studentska.");
         }
     }
 
