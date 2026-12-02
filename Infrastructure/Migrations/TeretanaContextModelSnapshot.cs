@@ -171,7 +171,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            DatumIVreme = new DateTime(2026, 12, 3, 7, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumIVreme = new DateTime(2027, 1, 14, 7, 0, 0, 0, DateTimeKind.Unspecified),
                             Kapacitet = 15,
                             Naziv = "Jutarnja joga",
                             TrajanjeMin = 60,
@@ -180,7 +180,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 2,
-                            DatumIVreme = new DateTime(2026, 12, 3, 18, 30, 0, 0, DateTimeKind.Unspecified),
+                            DatumIVreme = new DateTime(2027, 1, 14, 18, 30, 0, 0, DateTimeKind.Unspecified),
                             Kapacitet = 10,
                             Naziv = "Funkcionalni trening",
                             TrajanjeMin = 45,
@@ -189,7 +189,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 3,
-                            DatumIVreme = new DateTime(2026, 12, 4, 19, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumIVreme = new DateTime(2027, 1, 15, 19, 0, 0, 0, DateTimeKind.Unspecified),
                             Kapacitet = 3,
                             Naziv = "Spinning",
                             TrajanjeMin = 45,
@@ -198,7 +198,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 4,
-                            DatumIVreme = new DateTime(2026, 12, 7, 19, 30, 0, 0, DateTimeKind.Unspecified),
+                            DatumIVreme = new DateTime(2027, 1, 18, 19, 30, 0, 0, DateTimeKind.Unspecified),
                             Kapacitet = 12,
                             Naziv = "Pilates",
                             TrajanjeMin = 60,
@@ -207,7 +207,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 5,
-                            DatumIVreme = new DateTime(2026, 12, 8, 20, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumIVreme = new DateTime(2027, 1, 19, 20, 0, 0, 0, DateTimeKind.Unspecified),
                             Kapacitet = 12,
                             Naziv = "Trening snage",
                             TrajanjeMin = 60,
@@ -216,7 +216,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 6,
-                            DatumIVreme = new DateTime(2026, 12, 10, 18, 30, 0, 0, DateTimeKind.Unspecified),
+                            DatumIVreme = new DateTime(2027, 1, 21, 18, 30, 0, 0, DateTimeKind.Unspecified),
                             Kapacitet = 8,
                             Naziv = "CrossFit",
                             TrajanjeMin = 60,
@@ -225,7 +225,7 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = 7,
-                            DatumIVreme = new DateTime(2026, 12, 9, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatumIVreme = new DateTime(2027, 1, 20, 18, 0, 0, 0, DateTimeKind.Unspecified),
                             Kapacitet = 10,
                             Naziv = "HIIT",
                             TrajanjeMin = 40,

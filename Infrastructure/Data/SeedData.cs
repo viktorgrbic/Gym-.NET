@@ -27,13 +27,13 @@ namespace Infrastructure.Data
 
             // Datumi su u budućnosti, da bi pravilo "ne može trening koji je počeo" radilo
             modelBuilder.Entity<Trening>().HasData(
-                new Trening { Id = 1, Naziv = "Jutarnja joga", DatumIVreme = new DateTime(2026, 12, 3, 7, 0, 0), TrajanjeMin = 60, Kapacitet = 15, TrenerId = 1 },
-                new Trening { Id = 2, Naziv = "Funkcionalni trening", DatumIVreme = new DateTime(2026, 12, 3, 18, 30, 0), TrajanjeMin = 45, Kapacitet = 10, TrenerId = 2 },
-                new Trening { Id = 3, Naziv = "Spinning", DatumIVreme = new DateTime(2026, 12, 4, 19, 0, 0), TrajanjeMin = 45, Kapacitet = 3, TrenerId = 2 },
-                new Trening { Id = 4, Naziv = "Pilates", DatumIVreme = new DateTime(2026, 12, 7, 19, 30, 0), TrajanjeMin = 60, Kapacitet = 12, TrenerId = 1 },
-                new Trening { Id = 5, Naziv = "Trening snage", DatumIVreme = new DateTime(2026, 12, 8, 20, 0, 0), TrajanjeMin = 60, Kapacitet = 12, TrenerId = 3 },
-                new Trening { Id = 6, Naziv = "CrossFit", DatumIVreme = new DateTime(2026, 12, 10, 18, 30, 0), TrajanjeMin = 60, Kapacitet = 8, TrenerId = 3 },
-                new Trening { Id = 7, Naziv = "HIIT", DatumIVreme = new DateTime(2026, 12, 9, 18, 0, 0), TrajanjeMin = 40, Kapacitet = 10, TrenerId = 2 }
+                new Trening { Id = 1, Naziv = "Jutarnja joga", DatumIVreme = new DateTime(2027, 1, 14, 7, 0, 0), TrajanjeMin = 60, Kapacitet = 15, TrenerId = 1 },
+                new Trening { Id = 2, Naziv = "Funkcionalni trening", DatumIVreme = new DateTime(2027, 1, 14, 18, 30, 0), TrajanjeMin = 45, Kapacitet = 10, TrenerId = 2 },
+                new Trening { Id = 3, Naziv = "Spinning", DatumIVreme = new DateTime(2027, 1, 15, 19, 0, 0), TrajanjeMin = 45, Kapacitet = 3, TrenerId = 2 },
+                new Trening { Id = 4, Naziv = "Pilates", DatumIVreme = new DateTime(2027, 1, 18, 19, 30, 0), TrajanjeMin = 60, Kapacitet = 12, TrenerId = 1 },
+                new Trening { Id = 5, Naziv = "Trening snage", DatumIVreme = new DateTime(2027, 1, 19, 20, 0, 0), TrajanjeMin = 60, Kapacitet = 12, TrenerId = 3 },
+                new Trening { Id = 6, Naziv = "CrossFit", DatumIVreme = new DateTime(2027, 1, 21, 18, 30, 0), TrajanjeMin = 60, Kapacitet = 8, TrenerId = 3 },
+                new Trening { Id = 7, Naziv = "HIIT", DatumIVreme = new DateTime(2027, 1, 20, 18, 0, 0), TrajanjeMin = 40, Kapacitet = 10, TrenerId = 2 }
             );
 
             // Spinning (Id 3) ima kapacitet 3 i 3 aktivne rezervacije: pun je, za test pravila kapaciteta
