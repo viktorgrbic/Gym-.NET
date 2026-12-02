@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Tamna, sportska tema: jedna jarka akcentna boja (limeta) na skoro crnoj podlozi */
+@theme {
+  --color-bg: #0b0d0c;
+  --color-surface: #131615;
+  --color-surface-2: #1a1e1c;
+  --color-line: #262b28;
+  --color-line-strong: #353b37;
+  --color-ink: #eef1ec;
+  --color-muted: #8f9a93;
+  --color-lime: #c8f031;
+  --color-lime-dim: #a9d119;
+  --color-danger: #ff6161;
+  --color-warn: #ffb547;
+  --color-info: #6cc4ff;
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Inter Variable", system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Diskretna tekstura u pozadini da stranica ne bude "ravna" */
+.pozadina-mreza {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-bg);
+}
