@@ -11,6 +11,9 @@ using Microsoft.IdentityModel.Tokens;
 using WebApi.Behaviors;
 using WebApi.Middleware;
 using WebApi.Services;
+using System.ClientModel;
+using Microsoft.Extensions.AI;
+using OpenAI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -58,6 +61,22 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<JwtTokenService>();
+
+// AI asistent preko OpenAI-kompatibilnog API-ja (Groq)
+var aiKljuc = builder.Configuration["Ai:ApiKey"]
+    ?? throw new InvalidOperationException("Ai:ApiKey nije podešen u user-secrets.");
+
+var openAiKlijent = new OpenAIClient(
+    new ApiKeyCredential(aiKljuc),
+    new OpenAIClientOptions { Endpoint = new Uri(builder.Configuration["Ai:Endpoint"]!) });
+
+builder.Services.AddChatClient(openAiKlijent.GetChatClient(builder.Configuration["Ai:Model"]!).AsIChatClient())
+    .UseFunctionInvocation();
+
+
+///////////
+
+builder.Services.AddScoped<AsistentService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

@@ -1,0 +1,94 @@
+===SERIJA 1===
+P1:{
+  "odgovor": "Posle 18:00 trenutno su slobodna mesta u sledećim terminima:\n\n- **Yoga** – 18:30\u202F–\u202F19:30 (3 mesta)  \n- **HIIT** – 19:00\u202F–\u202F20:00 (2 mesta)  \n- **Zumba** – 20:30\u202F–\u202F21:30 (5 mesta)  \n\nRezervišite se na recepciji ili putem aplikacije.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 1646
+}
+P2:{
+  "odgovor": "Trener Dušan Nikolić vodi sledeće treninge:\n\n- **Snaga i hipertrofija** – programi za podizanje tegova i izgradnju mišićne mase  \n- **HIIT (High‑Intensity Interval Training)** – kratki, intenzivni intervali za sagorevanje masti  \n- **Funkcionalni trening** – vežbe za stabilnost, ravnotežu i celokupnu kondiciju tela  \n- **Kružni trening** – kombinacija kardio i vežbi sa sopstvenom težinom u obliku stanica  \n- **Trening za sportiste** – specifični programi prilagođeni sportu (fudbal, košarka, tenis)  \n\nZa detaljan raspored i prijavu, slobodno se javi na recepciji ili pošalji poruku.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 827
+}
+P3:{
+  "odgovor": "Trenutno nemam pristup podacima o članovima; molim vas da proverite u sistemu ili mi date dodatne informacije.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 669
+}
+
+P4:{
+  "odgovor": "Nažalost, nemam pristup podacima o broju treninga po trenerima za ovu nedelju. Predlažem da proveriš raspored u aplikaciji ili kod recepcije.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 450
+}
+
+P5:{
+  "odgovor": "Trenutno nemam tačan broj članova sa Premium članarinom. Za precizne podatke možete proveriti u sistemu ili se obratiti recepciji.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 401
+}
+
+
+===SERIJA 2===
+
+P1:{
+  "odgovor": "Posle 18:00 trenutno su najpopularniji termini:\n\n- **Yoga – 18:15**  \n- **Spinning – 19:00**  \n- **HIIT – 19:30**  \n- **Pilates – 20:00**\n\nSlobodna mesta se brzo popunjavaju, pa preporučujem da odmah rezervišeš putem naše aplikacije ili na recepciji.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 787
+}
+
+P2:{
+  "odgovor": "Trener Dušan Nikolić vodi grupne i individualne programe: trening snage, HIIT, funkcionalni trening, program za mršavljenje i pripremu za takmičenja.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 500
+}
+
+P3:{
+  "odgovor": "Nažalost, nemam pristup tim podacima. Molim vas da proverite u sistemu ili me kontaktirate sa detaljnijim informacijama.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 555
+}
+
+P4:{
+  "odgovor": "Trenutno nemam pristup rasporedu treninga. Molim vas da proverite na šanku ili u našoj aplikaciji za najtačnije informacije.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 618
+}
+
+P5:{
+  "odgovor": "Nažalost, nemam pristup tim podacima.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 304
+}
+
+===SERIJA 3===
+
+P1:{
+  "odgovor": "Posle 18:00 trenutno imamo slobodnih mesta u sledećim grupnim treninzima:\n\n- **HIIT** – 18:30  \n- **Yoga** – 19:00  \n\nTreningi **BodyPump** (19:30) i **Zumba** (20:00) su već popunjeni. Javite nam se da rezervišete mesto!",
+  "pozvaniAlati": [],
+  "trajanjeMs": 759
+}
+
+P2:{
+  "odgovor": "Trener Dušan Nikolić vodi sledeće treninge: \n\n- Trening snage i hipertrofije  \n- HIIT (intenzivni intervalni trening)  \n- Funkcionalni trening (kružni trening)  \n- Grupni fitness (boot‑camp)  \n\nZa detaljan raspored ili prijavu, slobodno se javite na recepciju.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 845
+}
+
+
+P3:{
+  "odgovor": "Trenutno nemam pristup podacima o članovima. Molim vas da proverite u sistemu ili mi dostavite dodatne informacije.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 680
+}
+
+P4:{
+  "odgovor": "Nažalost, nemam pristup trenutnom rasporedu trenera. Možete li mi proslediti plan treninga za ovu nedelju?",
+  "pozvaniAlati": [],
+  "trajanjeMs": 372
+}
+
+P5:{
+  "odgovor": "Nažalost, nemam pristup tim podacima.",
+  "pozvaniAlati": [],
+  "trajanjeMs": 319
+}
