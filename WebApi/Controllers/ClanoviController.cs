@@ -1,9 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.DTOs;
-using WebApi.Features.Clanovi.Commands;
-using WebApi.Features.Clanovi.Queries;
+using Application.DTOs;
+using Application.Features.Clanovi.Commands;
+using Application.Features.Clanovi.Queries;
 
 namespace WebApi.Controllers
 {

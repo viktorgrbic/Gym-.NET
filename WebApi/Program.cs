@@ -1,4 +1,6 @@
-using System.Text;
+using Application;
+using Application.Interfaces;
+using Infrastructure.Services;
 using Domain.Interfaces;
 using FluentValidation;
 using Infrastructure.Data;
@@ -7,13 +9,12 @@ using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
-using WebApi.Behaviors;
-using WebApi.Middleware;
-using WebApi.Services;
-using System.ClientModel;
 using Microsoft.Extensions.AI;
+using Microsoft.IdentityModel.Tokens;
 using OpenAI;
+using System.ClientModel;
+using System.Text;
+using WebApi.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,12 +23,8 @@ builder.Services.AddDbContext<TeretanaContext>(options =>
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
-builder.Services.AddMediatR(cfg =>
-{
-    cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
-    cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
-});
-builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+builder.Services.AddApplication();
+
 
 // NOVO: Identity (nalozi i uloge u istoj bazi)
 builder.Services.AddIdentityCore<IdentityUser>(options =>
@@ -60,7 +57,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 builder.Services.AddAuthorization();
-builder.Services.AddScoped<JwtTokenService>();
+builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 
 
 var aiKljuc = builder.Configuration["Ai:ApiKey"]
@@ -76,7 +73,7 @@ builder.Services.AddChatClient(openAiKlijent.GetChatClient(builder.Configuration
 
 ///////////
 
-builder.Services.AddScoped<AsistentService>();
+
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

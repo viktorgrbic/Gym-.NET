@@ -1,9 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.DTOs;
-using WebApi.Features.Treneri.Commands;
-using WebApi.Features.Treneri.Queries;
+using Application.DTOs;
+using Application.Features.Treneri.Commands;
+using Application.Features.Treneri.Queries;
 
 namespace WebApi.Controllers
 {

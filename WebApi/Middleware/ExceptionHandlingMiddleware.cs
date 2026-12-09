@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using WebApi.Exceptions;
+using Application.Exceptions;
 using FluentValidation;
 
 

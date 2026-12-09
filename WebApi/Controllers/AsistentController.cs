@@ -1,8 +1,8 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.DTOs;
-using WebApi.Features.Asistent.Commands;
+using Application.DTOs;
+using Application.Features.Asistent.Commands;
 
 namespace WebApi.Controllers
 {

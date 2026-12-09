@@ -1,9 +1,9 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.DTOs;
-using WebApi.Features.Rezervacije.Commands;
-using WebApi.Features.Rezervacije.Queries;
+using Application.DTOs;
+using Application.Features.Rezervacije.Commands;
+using Application.Features.Rezervacije.Queries;
 
 namespace WebApi.Controllers
 {
