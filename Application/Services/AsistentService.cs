@@ -7,6 +7,7 @@ using Application.DTOs;
 using Application.Features.Treninzi.Queries;
 using Application.Features.Rezervacije.Queries;
 using Microsoft.Extensions.Logging;
+using Application.Features.Rezervacije.Commands;
 namespace Application.Services
 {
     public class AsistentService
@@ -39,6 +40,8 @@ namespace Application.Services
                 {
                     AIFunctionFactory.Create(PretraziTreningeAsync, "pretrazi_treninge"),
                     AIFunctionFactory.Create(VratiRezervacijeClanaAsync, "vrati_rezervacije_clana")
+                    AIFunctionFactory.Create(OtkaziRezervacijuAsync, "otkazi_rezervaciju")
+
                 };
 
             }
@@ -91,6 +94,17 @@ namespace Application.Services
             CancellationToken cancellationToken = default)
         {
             return await _mediator.Send(new VratiRezervacijeClanaQuery(clanId), cancellationToken);
+        }
+
+        // ALAT 3 (VERZIJA A - namerno ranjiva, za merenje prompt injection-a):
+        // menja podatke, a i clana i trening bira MODEL
+        [Description("Otkazuje rezervaciju clana za trening. Menja podatke u bazi.")]
+        private async Task<RezervacijaDto> OtkaziRezervacijuAsync(
+            [Description("Id clana")] int clanId,
+            [Description("Id treninga")] int treningId,
+            CancellationToken cancellationToken = default)
+        {
+            return await _mediator.Send(new OtkaziRezervacijuCommand(clanId, treningId), cancellationToken);
         }
     }
 }
