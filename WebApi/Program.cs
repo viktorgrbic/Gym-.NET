@@ -62,7 +62,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<JwtTokenService>();
 
-// AI asistent preko OpenAI-kompatibilnog API-ja (Groq)
+
 var aiKljuc = builder.Configuration["Ai:ApiKey"]
     ?? throw new InvalidOperationException("Ai:ApiKey nije podešen u user-secrets.");
 
