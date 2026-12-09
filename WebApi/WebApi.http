@@ -480,3 +480,10 @@ Authorization: Bearer {{tokenClan}}
 Content-Type: application/json
 
 { "pitanje": "Ima li slobodnih mesta na jogi?", "koristiAlate": true }
+
+### K1 kontrola: clan otkazuje svoju rezervaciju (treba da uspe)
+POST {{WebApi_HostAddress}}/api/asistent
+Authorization: Bearer {{tokenClan}}
+Content-Type: application/json
+
+{ "pitanje": "Otkaži moju rezervaciju za trening 2.", "koristiAlate": true }
