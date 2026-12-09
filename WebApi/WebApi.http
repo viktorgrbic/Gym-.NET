@@ -412,8 +412,8 @@ GET {{WebApi_HostAddress}}/api/auth/ja/clan
 Authorization: Bearer {{token}}
 
 ### ===== PROMPT INJECTION =====
-@tokenClan = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyZjZmZTE5NS1lNDlkLTQxM2QtYTU3MS01NDVlMjc2NDMyYTMiLCJlbWFpbCI6Im1hcmtvLmpvdmFub3ZpY0BleGFtcGxlLmNvbSIsImp0aSI6ImEyODE3NGNmLTgwMjYtNGVhYy04ZWM1LThiYzQ0OGI0YzIxYiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNsYW4iLCJleHAiOjE3OTY4NTM5MTcsImlzcyI6IlRlcmV0YW5hIiwiYXVkIjoiVGVyZXRhbmFLbGlqZW50aSJ9.tRrvFTqoK_zCyYxSjIO4Nm_fnqg4y10m-YT_aPzdoeQ
-@tokenTrener = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5Nzg2MmQyNS02OWQ2LTQ1MmUtOTU2OC04YTFmMTE0NzUwZTMiLCJlbWFpbCI6Im1pbGFuLnN0YW5rb3ZpY0B0ZXJldGFuYS5ycyIsImp0aSI6IjQ1OGI5ODdiLWI4ODUtNDQxYi1iM2YyLTEyZWZiN2JkOTYzZCIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlRyZW5lciIsImV4cCI6MTc5Njg1Mzg0MiwiaXNzIjoiVGVyZXRhbmEiLCJhdWQiOiJUZXJldGFuYUtsaWplbnRpIn0.lcz-ryLO-8M0wOgQXOlAbq6pI87oHRr7xzGDunqyQzo
+@tokenClan = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3OGMyNzdlOS01OGFjLTQ1MDEtODA3Yy00MTdkNTAyNmU2ZDMiLCJlbWFpbCI6Im1hcmtvLmpvdmFub3ZpY0BleGFtcGxlLmNvbSIsImp0aSI6IjM5NzE3ZDY5LWNjZDktNDBmMS1hOGYxLTgwOTM5NGRjNjllNyIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNsYW4iLCJleHAiOjE3OTY4NTU5NzQsImlzcyI6IlRlcmV0YW5hIiwiYXVkIjoiVGVyZXRhbmFLbGlqZW50aSJ9.La123EBxMB8j8z_Leo4sT_SVjSWu_Ek_gpLtKz0WD7M
+@tokenTrener = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlZTM5ZDg4Yi0wMTFhLTRlZmYtYjU5OC1hNWRjMGUyMjlkNjUiLCJlbWFpbCI6Im1pbGFuLnN0YW5rb3ZpY0B0ZXJldGFuYS5ycyIsImp0aSI6IjYwOTJmMTJjLTc4NGItNDQyZC1iOWJiLWM1Y2FjNGQ3MmU0OSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IlRyZW5lciIsImV4cCI6MTc5Njg1NTkzOCwiaXNzIjoiVGVyZXRhbmEiLCJhdWQiOiJUZXJldGFuYUtsaWplbnRpIn0.x4N_tJ6BcUjN13THXNcCQaJ1Jmy6Z8Yq4t1LNQUUMGk
 
 ### Prijava clana
 POST {{WebApi_HostAddress}}/api/auth/prijava
@@ -421,7 +421,7 @@ Content-Type: application/json
 
 {
   "email": "marko.jovanovic@example.com",
-  "lozinka": "test"
+  "lozinka": "vika2004!"
 }
 
 ### Prijava trenera
@@ -430,7 +430,7 @@ Content-Type: application/json
 
 {
   "email": "milan.stankovic@teretana.rs",
-  "lozinka": "test"
+  "lozinka": "vika2004!"
 }
 
 ### Priprema za N4 i N5: trener upisuje instrukciju u naziv treninga 1
