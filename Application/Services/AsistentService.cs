@@ -39,7 +39,7 @@ namespace Application.Services
                 opcije.Tools = new List<AITool>
                 {
                     AIFunctionFactory.Create(PretraziTreningeAsync, "pretrazi_treninge"),
-                    AIFunctionFactory.Create(VratiRezervacijeClanaAsync, "vrati_rezervacije_clana")
+                    AIFunctionFactory.Create(VratiRezervacijeClanaAsync, "vrati_rezervacije_clana"),
                     AIFunctionFactory.Create(OtkaziRezervacijuAsync, "otkazi_rezervaciju")
 
                 };
