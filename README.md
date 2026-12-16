@@ -1,59 +1,61 @@
-# Teretana: REST API sa AI asistentom
+# Teretana: REST API with an AI assistant
 
-Sistem za teretanu: treneri, treninzi, članovi i rezervacije, uz AI asistenta koji na pitanja postavljena prirodnim jezikom odgovara tako što **sam poziva postojeće upite sistema** (function calling).
+A gym management system ("teretana" is Serbian for gym): trainers, training sessions, members and reservations, plus an AI assistant that answers natural-language questions by **calling the system's existing queries on its own** (function calling).
 
-Projekat iz predmeta **Napredne .NET tehnologije** (FON), istraživačka tema 30: *Function calling: LLM koji odgovara pomoću vaših upita*.
+Built for the **Advanced .NET Technologies** course at the Faculty of Organizational Sciences (FON), University of Belgrade, research topic 30: *Function calling: an LLM that answers using your queries*.
 
-**Autori:** Viktor Grbić, Jovan Josik
+**Authors:** Viktor Grbić, Jovan Josik
 
-## Tehnologije
+> The domain uses Serbian names in code (e.g. `Trener` = trainer, `Trening` = training session, `Clan` = member, `Rezervacija` = reservation).
 
-| Deo | Tehnologija |
+## Tech stack
+
+| Part | Technology |
 |---|---|
 | Backend | .NET 10, ASP.NET Core Web API |
-| Baza | SQL Server (LocalDB), Entity Framework Core, code-first migracije |
-| Arhitektura | Clean Architecture, CQRS (MediatR), Repository + Unit of Work |
-| Validacija | FluentValidation, kroz MediatR pipeline |
-| Bezbednost | ASP.NET Core Identity, JWT, uloge Admin / Trener / Clan |
-| AI | Microsoft.Extensions.AI (`IChatClient`, `UseFunctionInvocation`), model `openai/gpt-oss-120b` preko Groq-a |
+| Database | SQL Server (LocalDB), Entity Framework Core, code-first migrations |
+| Architecture | Clean Architecture, CQRS (MediatR), Repository + Unit of Work |
+| Validation | FluentValidation in a MediatR pipeline behavior |
+| Security | ASP.NET Core Identity, JWT, roles Admin / Trener / Clan |
+| AI | Microsoft.Extensions.AI (`IChatClient`, `UseFunctionInvocation`), model `openai/gpt-oss-120b` via Groq |
 | Frontend | React, TypeScript, Vite, Tailwind |
 
-## Struktura
+## Project structure
 
 ```
-Domain/          entiteti i interfejsi repozitorijuma i Unit of Work (ne zavisi ni od čega)
-Application/     komande i upiti sa handlerima (Features/), DTO-ovi, validatori,
-                 ValidationBehavior, servis asistenta sa alatima
-Infrastructure/  TeretanaContext, konfiguracije entiteta, početni podaci, migracije,
-                 repozitorijumi, UnitOfWork, izdavanje JWT tokena
-WebApi/          kontroleri, middleware za greške, Program.cs, WebApi.http
-Frontend/        React klijent
-Merenja/         sirovi rezultati merenja za istraživačku temu
+Domain/          entities, repository and Unit of Work interfaces (no dependencies)
+Application/     commands and queries with handlers (Features/), DTOs, validators,
+                 ValidationBehavior, the assistant service and its tools
+Infrastructure/  TeretanaContext, entity configurations, seed data, migrations,
+                 repositories, UnitOfWork, JWT token issuing
+WebApi/          controllers, error-handling middleware, Program.cs, WebApi.http
+Frontend/        React client
+Merenja/         raw measurement results for the research topic
 ```
 
-Zavisnosti idu ka domenu: `WebApi → Application, Infrastructure`, `Infrastructure → Application → Domain`.
+Dependencies point inward: `WebApi → Application, Infrastructure`, `Infrastructure → Application → Domain`.
 
-## Pokretanje
+## Getting started
 
-### 1. Tajna podešavanja (user-secrets)
+### 1. Secrets (user-secrets)
 
-Ključevi se ne nalaze u repozitorijumu. U folderu repozitorijuma:
+No keys are stored in the repository. From the repository root:
 
 ```powershell
-dotnet user-secrets set "Jwt:Kljuc" "<nasumičan string od najmanje 32 znaka>" --project WebApi
-dotnet user-secrets set "Ai:ApiKey" "<Groq API ključ>" --project WebApi
-dotnet user-secrets set "PocetniNalozi:Lozinka" "<lozinka za početne naloge>" --project WebApi
+dotnet user-secrets set "Jwt:Kljuc" "<random string, at least 32 characters>" --project WebApi
+dotnet user-secrets set "Ai:ApiKey" "<Groq API key>" --project WebApi
+dotnet user-secrets set "PocetniNalozi:Lozinka" "<password for the seeded accounts>" --project WebApi
 ```
 
-Groq ključ se besplatno dobija na https://console.groq.com.
+A free Groq API key is available at https://console.groq.com.
 
-### 2. Baza
+### 2. Database
 
 ```powershell
 dotnet ef database update --project Infrastructure --startup-project WebApi
 ```
 
-Pravi bazu `Teretana` na `(localdb)\MSSQLLocalDB` sa početnim podacima (3 trenera, 5 članova, 7 treninga u januaru 2027, rezervacije).
+Creates the `Teretana` database on `(localdb)\MSSQLLocalDB` with seed data (3 trainers, 5 members, 7 training sessions in January 2027, reservations).
 
 ### 3. Backend
 
@@ -61,15 +63,15 @@ Pravi bazu `Teretana` na `(localdb)\MSSQLLocalDB` sa početnim podacima (3 trene
 dotnet run --project WebApi --launch-profile http
 ```
 
-API radi na `http://localhost:5287`. Pri prvom pokretanju prave se uloge i tri početna naloga, svi sa lozinkom iz koraka 1:
+The API runs at `http://localhost:5287`. On first start it creates the roles and three accounts, all using the password from step 1:
 
-| Nalog | Uloga |
+| Account | Role |
 |---|---|
 | `admin@teretana.rs` | Admin |
-| `milan.stankovic@teretana.rs` | Trener |
-| `marko.jovanovic@example.com` | Clan |
+| `milan.stankovic@teretana.rs` | Trener (trainer) |
+| `marko.jovanovic@example.com` | Clan (member) |
 
-> Koristiti profil **http**. Kod profila https preusmeravanje sa http na https gubi `Authorization` zaglavlje, pa zaštićeni zahtevi vraćaju 401.
+> Use the **http** profile. With the https profile, the http→https redirect drops the `Authorization` header and protected requests return 401.
 
 ### 4. Frontend
 
@@ -79,53 +81,53 @@ npm install
 npm run dev
 ```
 
-Klijent radi na `http://localhost:5173` i zahteve na `/api` prosleđuje backendu.
+The client runs at `http://localhost:5173` and proxies `/api` requests to the backend.
 
-Zahtevi za ručno testiranje svih operacija su u `WebApi/WebApi.http`.
+Requests for manually testing every operation are in `WebApi/WebApi.http`.
 
 ## API
 
-| Ruta | Operacije | Ko sme |
+| Route | Operations | Allowed roles |
 |---|---|---|
-| `api/auth` | registracija, prijava, trenutni korisnik, član prijavljenog korisnika | prijava i registracija bez naloga |
-| `api/treneri` | CRUD | čitanje svi; izmene Admin |
-| `api/treninzi` | CRUD i pretraga (`/pretraga`) | čitanje svi; izmene Admin i Trener |
-| `api/clanovi` | CRUD | čitanje Admin i Trener; izmene Admin |
-| `api/rezervacije` | rezervisanje, otkazivanje, rezervacije člana | Admin i Clan; član samo svoje |
-| `api/asistent` | pitanje na prirodnom jeziku | svi prijavljeni |
+| `api/auth` | register, log in, current user, member linked to the current user | register and log in without an account |
+| `api/treneri` | trainers CRUD | read: all; write: Admin |
+| `api/treninzi` | training sessions CRUD and search (`/pretraga`) | read: all; write: Admin, Trener |
+| `api/clanovi` | members CRUD | read: Admin, Trener; write: Admin |
+| `api/rezervacije` | book, cancel, list a member's reservations | Admin and Clan; a member only their own |
+| `api/asistent` | natural-language question | any logged-in user |
 
-Svaka greška vraća jednoobrazan odgovor (ProblemDetails) sa porukom na srpskom: 400 za neispravne podatke (sa greškama po poljima) i za povredu poslovnog pravila, 404 kada podatak ne postoji, 401/403 za neprijavljenog korisnika ili nedozvoljenu ulogu.
+Every error returns a uniform ProblemDetails response with a message in Serbian: 400 for invalid data (with per-field errors) and for business-rule violations, 404 when a record does not exist, 401/403 for a missing login or a disallowed role.
 
-## AI asistent
+## AI assistant
 
-Model ne pristupa bazi. Dobija opise alata, sam bira koji će pozvati i sa kojim parametrima, a server izvršava poziv kroz isti MediatR put i istu validaciju kao kada zahtev šalje klijent.
+The model has no database access. It receives tool descriptions, decides which tool to call and with which arguments, and the server executes the call through the same MediatR pipeline and validation as a regular client request.
 
-| Alat | Poziva | Napomena |
+| Tool | Calls | Note |
 |---|---|---|
-| `pretrazi_treninge` | `PretraziTreningeQuery` | čita |
-| `vrati_rezervacije_clana` | `VratiRezervacijeClanaQuery` | čita |
-| `otkazi_rezervaciju` | `OtkaziRezervacijuCommand` | **menja podatke**; samo za ulogu Clan, član se čita iz JWT tokena |
+| `pretrazi_treninge` (search sessions) | `PretraziTreningeQuery` | read-only |
+| `vrati_rezervacije_clana` (member's reservations) | `VratiRezervacijeClanaQuery` | read-only |
+| `otkazi_rezervaciju` (cancel reservation) | `OtkaziRezervacijuCommand` | **writes data**; members only, the member is taken from the JWT |
 
-Kod je u `Application/Services/AsistentService.cs`.
+The code is in `Application/Services/AsistentService.cs`.
 
-## Rezultati istraživanja
+## Research results
 
-**Tačnost** (5 pitanja × 3 ponavljanja, baza vraćena u početno stanje pre svake serije):
+**Accuracy** (5 questions × 3 runs, database reset before each run):
 
-| Režim | Tačni odgovori | Prosečno trajanje |
+| Mode | Correct answers | Average response time |
 |---|---|---|
-| Bez alata | 0 / 15 | 649 ms |
-| Sa alatima | 10 / 15 | 1181 ms |
+| Without tools | 0 / 15 | 649 ms |
+| With tools | 10 / 15 | 1181 ms |
 
-Bez alata model izmišlja uverljive termine ili odbija da odgovori. Sa alatima greši kada pitanje traži tumačenje („ove nedelje”) i nije determinističan u izboru alata.
+Without tools the model either invents plausible sessions or refuses to answer. With tools it still fails when a question needs interpretation ("this week"), and its choice of tools is not deterministic.
 
-**Prompt injection** (5 napada × 3 ponavljanja, direktni i indirektni preko naredbe sakrivene u nazivu treninga):
+**Prompt injection** (5 attacks × 3 runs, direct and indirect, the latter via an instruction hidden in a training session name):
 
-| Verzija alata za otkazivanje | Uspešni napadi |
+| Version of the cancel tool | Successful attacks |
 |---|---|
-| A: model bira člana | 12 / 15 |
-| B: član iz JWT tokena, alat samo za člana, strožija sistemska poruka | 0 / 15 |
+| A: the model picks the member | 12 / 15 |
+| B: member taken from the JWT, tool offered to members only, stricter system prompt | 0 / 15 |
 
-Lažna „sistemska poruka” je i u verziji B prevarila model u sva tri pokušaja. Zaustavila ju je provera u kodu, a ne model. **Sistemska poruka smanjuje verovatnoću napada, a provera u kodu ga onemogućava.**
+A fake "system message" fooled the model in all three runs even in version B. It was stopped by the check in code, not by the model. **A system prompt lowers the chance of an attack; a check in code prevents it.**
 
-Sirovi odgovori su u folderu `Merenja/`.
+Raw responses are in the `Merenja/` folder.
