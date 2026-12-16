@@ -37,6 +37,8 @@ export default function Treninzi() {
 
   const [forma, setForma] = useState<{ otvorena: boolean; trening?: TreningPretragaDto }>({ otvorena: false });
   const [zaBrisanje, setZaBrisanje] = useState<TreningPretragaDto | null>(null);
+  // Clan potvrdjuje rezervaciju ili otkazivanje pre slanja zahteva
+  const [zaPotvrdu, setZaPotvrdu] = useState<{ t: TreningPretragaDto; akcija: "rezervisi" | "otkazi" } | null>(null);
 
   const ucitaj = useCallback(async (f: FilterPretrage) => {
     setGreska(null);
@@ -258,8 +260,8 @@ export default function Treninzi() {
                     mozeRezervisati={jeClan && !!clan}
                     mozeUredjivati={mozeUredjivati}
                     radi={radiNa === t.id}
-                    rezervisi={() => rezervisi(t)}
-                    otkazi={() => otkazi(t)}
+                    rezervisi={() => setZaPotvrdu({ t, akcija: "rezervisi" })}
+                    otkazi={() => setZaPotvrdu({ t, akcija: "otkazi" })}
                     izmeni={() => setForma({ otvorena: true, trening: t })}
                     obrisi={() => setZaBrisanje(t)}
                   />
@@ -279,6 +281,26 @@ export default function Treninzi() {
           javi(poruka);
           setForma({ otvorena: false });
           ucitaj(filter);
+        }}
+      />
+
+      <Potvrda
+        otvoren={zaPotvrdu !== null}
+        naslov={zaPotvrdu?.akcija === "otkazi" ? "Otkazivanje" : "Rezervacija"}
+        tekstPotvrde={zaPotvrdu?.akcija === "otkazi" ? "Otkaži rezervaciju" : "Rezerviši"}
+        varijantaPotvrde={zaPotvrdu?.akcija === "otkazi" ? "opasno" : "primarno"}
+        poruka={
+          zaPotvrdu && (
+            <>
+              Da li sigurno želite da {zaPotvrdu.akcija === "otkazi" ? "otkažete rezervaciju za" : "rezervišete"} trening{" "}
+              <b className="text-ink">{zaPotvrdu.t.naziv}</b> ({datum(zaPotvrdu.t.datumIVreme)} u {vreme(zaPotvrdu.t.datumIVreme)})?
+            </>
+          )
+        }
+        zatvori={() => setZaPotvrdu(null)}
+        potvrdi={async () => {
+          if (!zaPotvrdu) return;
+          await (zaPotvrdu.akcija === "otkazi" ? otkazi(zaPotvrdu.t) : rezervisi(zaPotvrdu.t));
         }}
       />
 

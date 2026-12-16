@@ -205,6 +205,7 @@ export function Potvrda({
   potvrdi,
   zatvori,
   tekstPotvrde = "Obriši",
+  varijantaPotvrde = "opasno",
 }: {
   otvoren: boolean;
   naslov: string;
@@ -212,6 +213,7 @@ export function Potvrda({
   potvrdi: () => Promise<void>;
   zatvori: () => void;
   tekstPotvrde?: string;
+  varijantaPotvrde?: Varijanta;
 }) {
   const [radi, setRadi] = useState(false);
   const [greska, setGreska] = useState<unknown>(null);
@@ -230,7 +232,7 @@ export function Potvrda({
             Odustani
           </Dugme>
           <Dugme
-            varijanta="opasno"
+            varijanta={varijantaPotvrde}
             ucitava={radi}
             onClick={async () => {
               setRadi(true);

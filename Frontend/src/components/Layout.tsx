@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { CalendarCheck, Dumbbell, LogOut, Sparkles, UserRound, Users } from "lucide-react";
 import { useAuth } from "../auth";
+import { Potvrda } from "./ui";
 
 export function Logo({ veliki = false, samoZnak = false }: { veliki?: boolean; samoZnak?: boolean }) {
   return (
@@ -21,6 +23,7 @@ const ulogaNaziv: Record<string, string> = { Admin: "Administrator", Trener: "Tr
 
 export function Layout() {
   const { sesija, odjavi, ima } = useAuth();
+  const [pitajOdjavu, setPitajOdjavu] = useState(false);
 
   const stavke = [
     { do: "/", tekst: "Treninzi", ikonica: Dumbbell, vidi: true },
@@ -68,7 +71,7 @@ export function Layout() {
                 <p className="text-xs text-lime">{sesija.uloge.map((u) => ulogaNaziv[u] ?? u).join(", ")}</p>
               </div>
               <button
-                onClick={odjavi}
+                onClick={() => setPitajOdjavu(true)}
                 className="inline-flex h-9 items-center gap-2 rounded-lg border border-line px-3 text-sm text-muted hover:border-line-strong hover:text-ink"
                 title="Odjava"
               >
@@ -83,6 +86,15 @@ export function Layout() {
       <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <Outlet />
       </main>
+
+      <Potvrda
+        otvoren={pitajOdjavu}
+        naslov="Odjava"
+        poruka="Da li sigurno želite da se odjavite?"
+        tekstPotvrde="Odjavi se"
+        zatvori={() => setPitajOdjavu(false)}
+        potvrdi={async () => odjavi()}
+      />
     </div>
   );
 }
